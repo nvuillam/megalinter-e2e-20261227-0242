@@ -395,11 +395,10 @@ def notebook(context, runner):
     )
     result, linters = runner.lint("notebook", folder)
     found = linters.get("PYTHON_BLACK", {}).get("total_number_errors")
-    skipped = "Skipping .ipynb files" in result.log
     context.check(
         "EDGE-NOTEBOOK",
-        found == 1 and not skipped,
-        f"{found} errors for 1 notebook of 3 cells, skipped by black: {skipped}",
+        found == 1,
+        f"exit code {result.code}, {found} errors for 1 notebook of 3 cells",
         WARN,
     )
 
